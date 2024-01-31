@@ -1,0 +1,17 @@
+- raíz del proyecto: En esta carpeta encontrarás los archivos de configuración del proyecto y un `main.go` que se utiliza en la versión local.
+  - .github/: en esta carpeta encontrarás los archivos de github como para las Actions ci y cd.
+  - app/: módulo donde se encuentra todo el código de la solución.
+    - adapters/: carpeta donde se encuentran los componentes que interactúan con un servicio externo al sistema, siguiendo el patrón arquitectura hexagonal.
+    - mocks/: contiene los mocks generados automáticamente mediante mockery, utilizados durante las pruebas unitarias.
+    - models/: contiene los modelos de la solución: tweets.
+    - repository/: caso especial de adapters que interactúan con la cache Redis.
+    - service/: archivos que contienen la lógica de negocio del sistema.
+  - aws_lambda/: en esta carpeta se encuentra los archivos para la versión de la solución que se ejecuta en AWS Lambda.
+    - follow/: contiene el main.go para la Follow function.
+    - timeline/: contiene el main.go para la Timeline function.
+    - tweet/: contiene el main.go para la Tweet function.
+    - handlers/: contiene el codigo que se encarga de tomar los parametros desde requests http, llamar al servicio correspondiente y dar la respuesta al usuario para cada una de las funciones anteriores.
+  - docker/: esta carpeta contiene archivos docker y docker compose que permiten la ejecución local utilizando Docker.
+  - test_e2e/: en esta carpeta se encuentra la implementación de los feature tests.
+    - features/: en esta carpeta se encuentra el fichero Gherkin que describe las características del sistema.
+  - test_integration/: en esta carpeta encontrarás la implementación de las pruebas de integración.
