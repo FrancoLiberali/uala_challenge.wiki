@@ -44,7 +44,7 @@ El análisis estático del código es realizado por [sonarcloud](https://sonarcl
 
 El proyecto, como es habitual en mi trabajo, se realizó siguiendo el método BDD ([Behaviour-Driven Development](https://cucumber.io/docs/bdd/)) + TDD ([Test-Driven Development](https://martinfowler.com/bliki/TestDrivenDevelopment.html)):
 
-[BDD + TDD](https://www.andolasoft.com/blog/wp-content/uploads/2015/05/TDD-vs-BDD.jpg)
+![BDD + TDD](https://www.andolasoft.com/blog/wp-content/uploads/2015/05/TDD-vs-BDD.jpg)
 
 En el proceso BDD, las pruebas de características (o pruebas e2e) se escriben en lenguaje gherkin y se encuentran en `test_e2e/features`. La ejecución de estas pruebas se automatiza utilizando la biblioteca godogs. En el proceso TDD, las pruebas unitarias se escriben junto con el código correspondiente (siempre que sea posible).
 
@@ -64,6 +64,6 @@ El proceso de entrega continua se ejecuta cada vez que se realiza un commit en l
 
 El código se creó siguiendo el [patrón de arquitectura hexagonal](https://alistair.cockburn.us/hexagonal-architecture/):
 
-[arquitectura hexagonal](https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Hexagonal_Architecture.svg/313px-Hexagonal_Architecture.svg.png)
+![arquitectura hexagonal](https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Hexagonal_Architecture.svg/313px-Hexagonal_Architecture.svg.png)
 
 Siguiéndolo, los componentes que interactúan con servicios externos (tiempo, cache redis) están aislados en los paquetes `app/adapters` y `app/repository`, mientras que el core business que está en `app/service` sólo depende de interfaces. Esto permite hacer pruebas unitarias de forma sencilla utilizando mocks y el intercambio de componentes si es necesario, sin modificar la lógica de negocio.
