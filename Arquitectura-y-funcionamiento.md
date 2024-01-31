@@ -25,5 +25,11 @@ Esta es una version mejorada de la arquitectura que, por el limite de tiempo de 
 
 ### Base de datos
 
+La incorporación de la base de datos permitiría persistir de forma permanente los datos, de forma que se podrían visualizar tweets con una antiguedad mayor a 2 horas (tiempo que pertenecen en la cache). Aunque la existencia de la cache hace que la cantidad de lecturas a la base de datos se reduzca, estas continuarán siendo una importante cantidad en caso de escalamiento a millones de usuarios. De igual forma lo serán las escrituras (50GB al dia aproximadamente). Por lo tanto, se debe utilizar mecanismos que permitan esta escalabilidad:
+1. Para soportar la cantidad de lecturas, se deben crear copias de solo lectura de la base.
+2. Para soportar la cantidad de escrituras, la base debe ser dividida en distintos shards. Estos shards deben basarse en el autor del tweet.
 
+En general, todas los motores de bases de datos modernos permiten estos mecanismos pero en las bases NoSQL como MongoDB o ScyllaDB son mucho mas faciles de aplicar, por lo que se optaría por esta clase.
+
+Estos mismos mecanismos deberian ser aplicados a la cache Redis.
 
