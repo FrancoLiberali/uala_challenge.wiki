@@ -2,7 +2,7 @@
 
 El estilo del código se verifica utilizando [golangci-lint](https://golangci-lint.run/). El archivo con la configuración utilizado para el linter se encuentra en `.golangci.yml`. El linting se ejecuta durante el proceso de [integración continua](#ci). Para ejecutarlo localmente utiliza:
 
-``bash
+```bash
 make lint
 ```
 
@@ -10,7 +10,7 @@ make lint
 
 Las pruebas unitarias se añaden siempre que es posible. Se realizan dentro de la metodología [TDD](#bdd--tdd). Se encuentran en archivos terminados en `_test.go` que acompañan a los archivos probados. Se ejecutan durante la [integración continua](#ci). Para ejecutarlos localmente utiliza:
 
-``bash
+```bash
 make test_unit
 ```
 
@@ -32,7 +32,7 @@ make test_integration
 
 Las pruebas funcionales (o e2e) son pruebas que cubren el sistema de extremo a extremo. Se encuentran en la carpeta `test_e2e/` y se realizan bajo la práctica [BDD](#bdd--tdd). Se ejecutan durante la [integración continua](#ci). Para ejecutarlos localmente, utiliza:
 
-``bash
+```bash
 make test_e2e
 ```
 
